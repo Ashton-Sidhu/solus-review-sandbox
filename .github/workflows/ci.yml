@@ -1,0 +1,32 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  slow-pass:
+    name: slow-pass
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
+      - run: echo ok
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f fail.txt ]; then
+            echo 'fail.txt present — failing the required guard check'
+            exit 1
+          fi
+  optional-noise:
+    name: optional-noise
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f optional-fail.txt ]; then
+            echo 'optional-fail.txt present — failing the OPTIONAL check'
+            exit 1
+          fi

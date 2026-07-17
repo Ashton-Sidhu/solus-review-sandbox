@@ -1,1 +1,1 @@
-export const feature4 = () => 4
+export const feature4 = () => 4 * 2 // doubled
